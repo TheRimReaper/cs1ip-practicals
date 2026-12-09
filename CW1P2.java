@@ -60,7 +60,7 @@ public class CW1P2 {
         if (!flavour.equals("s") && !flavour.equals("c") && !flavour.equals("v")) {
             System.out.println("Sorry, we don't have that flavour.");
         }
-    
+    input.close();
     }
        
 }
