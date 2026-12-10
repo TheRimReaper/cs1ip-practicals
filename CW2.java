@@ -1,4 +1,9 @@
 import java.util.Scanner;
+import java.io.IOException;
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.util.ArrayList;
+import java.util.List;
 
 public class CW2 {
     public static void main(String[] args) {
@@ -103,5 +108,42 @@ public class CW2 {
         return 0; // Placeholder return value
     }
 
-    static int binarySearch(CW2, )
+    static int binarySearch(String fileName, String card) throws IOException {
+
+        List<String> cardsList = new ArrayList<>();
+        BufferedReader reader = new BufferedReader(new FileReader(fileName));
+        String line;
+
+        while ((line = reader.readLine()) != null) {
+            cardsList.add(line.trim());
+        }
+        //Condition and loop fo rthe search
+        int lowerLimit = 0;
+        int upperLimit = cardsList.size() - 1;
+
+        while (lowerLimit <= upperLimit) {
+            int mid = lowerLimit + (upperLimit - lowerLimit) / 2;
+            String midCard = cardsList.get(mid);
+
+            int comparisonResult = cardCompare(card, midCard);
+
+            // Card found at index mid
+            if (comparisonResult == 0) {
+                reader.close();
+                return mid; 
+
+                // Search in the left half
+            } else if (comparisonResult < 0) {
+                upperLimit = mid - 1;
+
+                // Search in the right half
+            } else {
+                lowerLimit = mid + 1;
+            }
+        }
+
+        //Card not found, so return -1
+        reader.close();
+        return -1; 
+    } 
 }
