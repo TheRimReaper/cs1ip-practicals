@@ -4,11 +4,11 @@ public class CW2 {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         System.out.print("Enter a Card (e.g 1S is an Ace of Spades): ");
-        String card1 = scanner.nextLine();
+        String card1 = scanner.nextLine().trim().toUpperCase();
         System.out.println("You entered: " + card1);
 
         System.out.print("Enter another Card (e.g 1S is an Ace of Spades): ");
-        String card2 = scanner.nextLine();  
+        String card2 = scanner.nextLine().trim().toUpperCase();
         System.out.println("You entered: " + card2);
 
         System.out.println(cardCompare(card1, card2));
@@ -102,4 +102,6 @@ public class CW2 {
         }
         return 0; // Placeholder return value
     }
+
+    static int binarySearch(CW2, )
 }
