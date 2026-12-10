@@ -24,7 +24,11 @@ public class CW2 {
         System.out.print("Enter the file name to search in: ");
         String fileName = scanner.nextLine().trim();
 
-        System.out.println( binarySearch(fileName, searchCard));
+        try {
+            System.out.println(binarySearch(fileName, searchCard));
+        } catch (IOException e) {
+            System.out.println("Could not read file: " + fileName);
+        }
         scanner.close();
 
 
@@ -91,9 +95,7 @@ public class CW2 {
         if (suitValue1 > suitValue2) {
             return 1;
         }
-        if (suitValue1 == suitValue2) {
-            return 0;
-        }
+       
 
 
         // Implement the logic to compare two cards
@@ -115,7 +117,7 @@ public class CW2 {
         return 0; // Placeholder return value
     }
 
-    static int binarySearch(String fileName, String carard) throws IOException {
+    static int binarySearch(String fileName, String card) throws IOException {
 
         List<String> cardsList = new ArrayList<>();
         BufferedReader reader = new BufferedReader(new FileReader(fileName));
@@ -148,7 +150,6 @@ public class CW2 {
                 lowerLimit = mid + 1;
             }
         }
-
         //Card not found, so return -1
         reader.close();
         return -1; 
