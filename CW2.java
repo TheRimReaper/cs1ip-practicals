@@ -18,6 +18,13 @@ public class CW2 {
 
         System.out.println(cardCompare(card1, card2));
         
+        System.out.print("Enter a Card to search for in the file: ");
+        String searchCard = scanner.nextLine().trim().toUpperCase();
+
+        System.out.print("Enter the file name to search in: ");
+        String fileName = scanner.nextLine().trim();
+
+        System.out.println( binarySearch(fileName, searchCard));
         scanner.close();
 
 
@@ -108,7 +115,7 @@ public class CW2 {
         return 0; // Placeholder return value
     }
 
-    static int binarySearch(String fileName, String card) throws IOException {
+    static int binarySearch(String fileName, String carard) throws IOException {
 
         List<String> cardsList = new ArrayList<>();
         BufferedReader reader = new BufferedReader(new FileReader(fileName));
