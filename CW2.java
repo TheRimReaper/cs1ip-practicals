@@ -1,0 +1,105 @@
+import java.util.Scanner;
+
+public class CW2 {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Enter a Card (e.g 1S is an Ace of Spades): ");
+        String card1 = scanner.nextLine();
+        System.out.println("You entered: " + card1);
+
+        System.out.print("Enter another Card (e.g 1S is an Ace of Spades): ");
+        String card2 = scanner.nextLine();  
+        System.out.println("You entered: " + card2);
+
+        System.out.println(cardCompare(card1, card2));
+        
+        scanner.close();
+
+
+    }
+
+    static int cardValue(String card) {
+        // Implement the logic to get the value of a card
+        String rank = card.substring(0, card.length() - 1); // Get the rank of the card
+
+        switch (rank){
+
+            case "J":
+                return 11;
+            case "Q":
+                return 12;
+            case "K":
+                return 13;
+            case "A":
+                return 14;
+        }
+        return Integer.parseInt(rank); // Return the numeric value for numbered cards
+    }
+
+    static int cardCompare (String card1, String card2) {
+        //Flipping the string so that the suit is at the front
+        String suit1 = new StringBuilder(card1).reverse().toString();
+        String suit2 = new StringBuilder(card2).reverse().toString();
+
+
+        int suitValue1 = 0;
+        int suitValue2 = 0;
+
+        // Assigning values to the suits
+        if (suit1.charAt(0) == 'H') {
+            suitValue1 = 1;
+        }
+        if (suit1.charAt(0) == 'C') {
+            suitValue1 = 2;
+        }
+        if (suit1.charAt(0) == 'D') {
+            suitValue1 = 3;
+        }
+        if (suit1.charAt(0) == 'S') {
+            suitValue1 = 4;
+        }
+
+        if (suit2.charAt(0) == 'H') {
+            suitValue2 = 1;
+        }
+        if (suit2.charAt(0) == 'C') {
+            suitValue2 = 2;
+        }
+        if (suit2.charAt(0) == 'D') {
+            suitValue2 = 3;
+        }
+        if (suit2.charAt(0) == 'S') {
+            suitValue2 = 4;
+        }
+
+        // Returning a value based on the compared suits
+        if (suitValue1 < suitValue2) {
+            return -1;
+        }
+        if (suitValue1 > suitValue2) {
+            return 1;
+        }
+        if (suitValue1 == suitValue2) {
+            return 0;
+        }
+
+
+        // Implement the logic to compare two cards
+        int value1 = cardValue(card1);
+        int value2 = cardValue(card2);
+        // Return -1 if card1 is less than card2
+        if (value1 < value2) {
+            return -1;
+
+        }
+        // Return 0 if they are equal
+        if (value1 == value2) {
+            return 0;
+        }
+        // Return 1 if card1 is greater than card2
+        if (value1 > value2) {
+            return 1;
+        }
+        return 0; // Placeholder return value
+    }
+}
