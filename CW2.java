@@ -1,9 +1,7 @@
 import java.util.Scanner;
-import java.io.IOException;
-import java.io.BufferedReader;
-import java.io.FileReader;
 import java.util.ArrayList;
 import java.util.List;
+import java.io.*;
 
 public class CW2 {
     public static void main(String[] args) {
@@ -71,6 +69,11 @@ public class CW2 {
             }
         }
 
+        try {
+            sortComparison(new String[]{"unsorted10.txt", "unsorted1000.txt", "unsorted10000.txt"});
+        } catch (IOException e) {
+            System.out.println("Could not read one or more files for comparison.");
+        }
         scanner.close();
 
 
@@ -278,5 +281,51 @@ public class CW2 {
             i++;
         }
         return cardsList;
-    }    
+    }  
+    
+    static void sortComparison(String[] fileName) throws IOException{
+        PrintWriter writer = new PrintWriter(new FileWriter("sortComparison.csv"));
+        
+
+        int[] sizes = new int[fileName.length];
+        long[] bubbleTimes = new long[fileName.length];
+        long[] mergeTimes = new long[fileName.length];
+
+        for (int i = 0; i < fileName.length; i++) {
+            
+            List<String> cardsList = storeCards(fileName[i]);
+            sizes[i] = cardsList.size();
+            
+
+            //Storing a copy of the sorts to time them
+            ArrayList<String> bubbleTimer = new ArrayList<>(cardsList);
+            ArrayList<String> mergeTimer = new ArrayList<>(cardsList);
+            
+            long startTime1 = System.nanoTime();
+            bubbleSort(bubbleTimer);
+            bubbleTimes[i] =  (System.nanoTime() - startTime1) / 1_000_000;
+
+            long startTime2 = System.nanoTime();
+            mergeSort(mergeTimer);
+            mergeTimes[i] = (System.nanoTime() - startTime2) / 1_000_000;
+
+
+        }
+        for (int size : sizes ) writer.print(", " + size);
+        writer.println();
+
+        writer.print("bubbleSort");
+        for(long time : bubbleTimes) writer.print(", " + time);
+        writer.println();
+
+        writer.print("mergeSort");
+        for(long time : mergeTimes) writer.print(", " + time);
+        writer.println();
+
+        writer.close();
+
+    
+
+        
+    }
 }
