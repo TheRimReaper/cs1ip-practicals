@@ -7,6 +7,7 @@ import java.util.List;
 
 public class CW2 {
     public static void main(String[] args) {
+        // Inputs and outputs for cardCompare
         Scanner scanner = new Scanner(System.in);
         System.out.print("Enter a Card (e.g 1S is an Ace of Spades): ");
         String card1 = scanner.nextLine().trim().toUpperCase();
@@ -18,6 +19,7 @@ public class CW2 {
 
         System.out.println(cardCompare(card1, card2));
         
+        //Inputs and Outputs for binarySearch
         System.out.print("Enter a Card to search for in the file: ");
         String searchCard = scanner.nextLine().trim().toUpperCase();
 
@@ -29,6 +31,46 @@ public class CW2 {
         } catch (IOException e) {
             System.out.println("Could not read file: " + fileName);
         }
+
+        //Inputs and Outputs for mergeSort
+        System.out.print("Enter the file name to sort: ");
+        String storeCardsFileName = scanner.nextLine().trim();
+
+        System.out.println("What type of sort would you liek to use for the cards? 'M'erge sort or 'B'ubble sort?");
+        String sortType = scanner.nextLine().trim().toUpperCase();
+
+        try {
+            List<String> storedCards = storeCards(storeCardsFileName);
+            System.out.println("Stored Cards:");
+            for (String card : storedCards) {
+                System.out.println(card);
+            }
+        } catch (IOException e) {
+            System.out.println("Could not read file: " + storeCardsFileName);
+
+        }
+
+        if (sortType.equals("M")){
+             try{ArrayList<String> sortedCards = mergeSort(storeCards(storeCardsFileName));
+            System.out.println("Sorted Cards:");
+            for (String card : sortedCards) {
+                System.out.println(card);
+            }
+        } catch (IOException e) {
+            System.out.println("Could not read file: " + storeCardsFileName);
+        }
+        }
+       if (sortType.equals("B")){
+            try{ArrayList<String> sortedCards = bubbleSort(storeCards(storeCardsFileName));
+                System.out.println("Sorted Cards:");
+                for (String card : sortedCards) {
+                    System.out.println(card);
+                }
+            } catch (IOException e) {
+                System.out.println("Could not read file: " + storeCardsFileName);
+            }
+        }
+
         scanner.close();
 
 
@@ -136,7 +178,7 @@ public class CW2 {
 
             int comparisonResult = cardCompare(card, midCard);
 
-            // Card found at index mid
+            // Card found at middle index
             if (comparisonResult == 0) {
                 reader.close();
                 return mid; 
@@ -154,4 +196,87 @@ public class CW2 {
         reader.close();
         return -1; 
     } 
+    static ArrayList<String> storeCards(String fileName) throws IOException {
+        List<String> cardsList = new ArrayList<>();
+        // Read the file and store the cards in the list
+        Scanner file = new Scanner(new BufferedReader(new FileReader(fileName)));
+        while (file.hasNextLine()) {
+            String line = file.nextLine().trim();
+            if (!line.isEmpty()) {
+                cardsList.add(line);
+            }
+        }
+        file.close();
+        return (ArrayList<String>) cardsList;
+    }
+
+    static ArrayList<String> mergeSort(ArrayList<String> cardsList) throws IOException {
+        //So the it doesnt error if the list size is 0 or 1, as it is already sorted
+        if (cardsList.size() <= 1) {
+            return cardsList;
+        }
+        //Splitting the list into two halves
+        int n = cardsList.size();
+        int mid = n / 2;
+        ArrayList<String> left = new ArrayList<>(cardsList.subList(0, mid));
+        ArrayList<String> right = new ArrayList<>(cardsList.subList(mid, n));
+
+        //Recursively sorting the two halves
+        left = mergeSort(left);
+        right = mergeSort(right);
+        return merge(cardsList, left, right);
+    }
+    static ArrayList<String> merge(ArrayList<String> cardList, ArrayList<String> left, ArrayList<String> right) {
+        int i=0, j=0, k=0;
+
+        int leftSize = left.size();
+        int rightSize = right.size();
+
+        //Merging the two halves back together
+        while (i < leftSize && j < rightSize) {
+            if (cardCompare(left.get(i), right.get(j)) <= 0) {
+                cardList.set(k, left.get(i));
+                i = i + 1;
+            } else {
+                cardList.set(k, right.get(j));
+                j = j + 1;
+            }
+            k = k + 1;
+        }
+        //if there is remainder in either list, add them to end of lmerged list
+        while (i < leftSize) {
+            cardList.set(k, left.get(i));
+            i = i + 1;
+            k = k + 1;
+        }
+        while (j < rightSize) {
+            cardList.set(k, right.get(j));
+            j = j + 1;
+            k = k + 1;
+        }
+        return cardList;
+    }
+
+    static ArrayList<String> bubbleSort(ArrayList<String> cardsList) throws IOException {
+
+        int i =0 ;
+        int j = 0;
+        int n = cardsList.size();
+
+        // Bubble sort algorithm to sort the cards
+        while (i < n - 1) {
+            j = 0;
+            while (j < n - i - 1) {
+                if (cardCompare(cardsList.get(j), cardsList.get(j + 1)) > 0) {
+                    // Swaps the left adjacent card woth the right adjacent card
+                    String temp = cardsList.get(j);
+                    cardsList.set(j, cardsList.get(j + 1));
+                    cardsList.set(j + 1, temp);
+                }
+                j++;
+            }
+            i++;
+        }
+        return cardsList;
+    }    
 }
