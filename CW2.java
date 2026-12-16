@@ -81,8 +81,9 @@ public class CW2 {
 
     static int cardValue(String card) {
         // Implement the logic to get the value of a card
-        String rank = card.substring(0, card.length() - 1); // Get the rank of the card
-
+        String rank = card.substring(0, card.length() - 1); 
+        
+        //Give numeric value to face cards and ace cards
         switch (rank){
 
             case "J":
@@ -94,7 +95,7 @@ public class CW2 {
             case "A":
                 return 14;
         }
-        return Integer.parseInt(rank); // Return the numeric value for numbered cards
+        return Integer.parseInt(rank); 
     }
 
     static int cardCompare (String card1, String card2) {
@@ -146,6 +147,7 @@ public class CW2 {
         // Implement the logic to compare two cards
         int value1 = cardValue(card1);
         int value2 = cardValue(card2);
+
         // Return -1 if card1 is less than card2
         if (value1 < value2) {
             return -1;
@@ -159,7 +161,7 @@ public class CW2 {
         if (value1 > value2) {
             return 1;
         }
-        return 0; // Placeholder return value
+        return 0; 
     }
 
     static int binarySearch(String fileName, String card) throws IOException {
