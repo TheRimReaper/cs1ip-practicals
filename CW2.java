@@ -31,44 +31,32 @@ public class CW2 {
         }
 
         //Inputs and Outputs for mergeSort
-        System.out.print("Enter the file name to sort: ");
+       System.out.print("Enter the file name to sort: ");
         String storeCardsFileName = scanner.nextLine().trim();
 
-        System.out.println("What type of sort would you liek to use for the cards? 'M'erge sort or 'B'ubble sort?");
-        String sortType = scanner.nextLine().trim().toUpperCase();
+        for (String card : bubbleSort(storeCardsFileName)) {
+            System.out.println(card);}
 
-        try {
-            List<String> storedCards = storeCards(storeCardsFileName);
-            System.out.println("Stored Cards:");
-            for (String card : storedCards) {
-                System.out.println(card);
-            }
-        } catch (IOException e) {
-            System.out.println("Could not read file: " + storeCardsFileName);
+        for (String card : mergeSort(storeCardsFileName)) {
+            System.out.println(card);}
+        
+       // try{ArrayList<String> sortedCards = bubbleSort(storeCards(storeCardsFileName));
+               // for (String card : sortedCards) {
+                   // System.out.println(card);
+               // }
+           // } catch (IOException e) {
+               // System.out.println("Could not read file: " + storeCardsFileName);
+           // }
 
-        }
-
-        if (sortType.equals("M")){
-             try{ArrayList<String> sortedCards = mergeSort(storeCards(storeCardsFileName));
-            System.out.println("Sorted Cards:");
-            for (String card : sortedCards) {
-                System.out.println(card);
-            }
-        } catch (IOException e) {
-            System.out.println("Could not read file: " + storeCardsFileName);
-        }
-        }
-       if (sortType.equals("B")){
-            try{ArrayList<String> sortedCards = bubbleSort(storeCards(storeCardsFileName));
-                System.out.println("Sorted Cards:");
-                for (String card : sortedCards) {
-                    System.out.println(card);
-                }
-            } catch (IOException e) {
-                System.out.println("Could not read file: " + storeCardsFileName);
-            }
-        }
-
+        //try{ArrayList<String> sortedCards = mergeSort(storeCards(storeCardsFileName));
+           // for (String card : sortedCards) {
+                //System.out.println(card);
+           // }
+        //} catch (IOException e) {
+            //System.out.println("Could not read file: " + storeCardsFileName);
+       // }
+        
+    
         try {
             sortComparison(new String[]{"unsorted10.txt", "unsorted1000.txt", "unsorted10000.txt"});
         } catch (IOException e) {
@@ -215,7 +203,7 @@ public class CW2 {
         return (ArrayList<String>) cardsList;
     }
 
-    static ArrayList<String> mergeSort(ArrayList<String> cardsList) throws IOException {
+    static ArrayList<String> mergeSorterArrayList(ArrayList<String> cardsList) throws IOException {
         //So the it doesnt error if the list size is 0 or 1, as it is already sorted
         if (cardsList.size() <= 1) {
             return cardsList;
@@ -227,8 +215,8 @@ public class CW2 {
         ArrayList<String> right = new ArrayList<>(cardsList.subList(mid, n));
 
         //Recursively sorting the two halves
-        left = mergeSort(left);
-        right = mergeSort(right);
+        left = mergeSorterArrayList(left);
+        right = mergeSorterArrayList(right);
         return merge(cardsList, left, right);
     }
     static ArrayList<String> merge(ArrayList<String> cardList, ArrayList<String> left, ArrayList<String> right) {
@@ -262,7 +250,7 @@ public class CW2 {
         return cardList;
     }
 
-    static ArrayList<String> bubbleSort(ArrayList<String> cardsList) throws IOException {
+    static ArrayList<String> bubbleSorterArrayList(ArrayList<String> cardsList) throws IOException {
 
         int i =0 ;
         int j = 0;
@@ -284,6 +272,25 @@ public class CW2 {
         }
         return cardsList;
     }  
+    public static ArrayList<String> bubbleSort(String fileName)  {
+        try {
+            ArrayList<String> cardsList = storeCards(fileName);
+            return bubbleSorterArrayList(cardsList);
+        } catch (IOException e) {
+            System.out.println("Could not read file: " + fileName);
+            return new ArrayList<>();
+        }
+    }
+
+    public static ArrayList<String> mergeSort(String fileName) {
+        try {
+            ArrayList<String> cardsList = storeCards(fileName);
+            return mergeSorterArrayList(cardsList);
+        } catch (IOException e) {
+            System.out.println("Could not read file: " + fileName);
+            return new ArrayList<>();
+        }
+    }
     
     static void sortComparison(String[] fileName) throws IOException{
         PrintWriter writer = new PrintWriter(new FileWriter("sortComparison.csv"));
@@ -304,11 +311,11 @@ public class CW2 {
             ArrayList<String> mergeTimer = new ArrayList<>(cardsList);
             
             long startTime1 = System.nanoTime();
-            bubbleSort(bubbleTimer);
+            bubbleSorterArrayList(bubbleTimer);
             bubbleTimes[i] =  (System.nanoTime() - startTime1) / 1_000_000;
 
             long startTime2 = System.nanoTime();
-            mergeSort(mergeTimer);
+            mergeSorterArrayList(mergeTimer);
             mergeTimes[i] = (System.nanoTime() - startTime2) / 1_000_000;
 
 
