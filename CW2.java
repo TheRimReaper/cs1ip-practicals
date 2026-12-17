@@ -35,17 +35,6 @@ public class CW2 {
         String storeCardsFileName = scanner.nextLine().trim();
 
 
-        try {
-            List<String> storedCards = storeCards(storeCardsFileName);
-            System.out.println("Stored Cards:");
-            for (String card : storedCards) {
-                System.out.println(card);
-            }
-        } catch (IOException e) {
-            System.out.println("Could not read file: " + storeCardsFileName);
-
-        }
-
         
         try{ArrayList<String> sortedCards = bubbleSort(storeCards(storeCardsFileName));
                 System.out.println("Sorted Cards:");
