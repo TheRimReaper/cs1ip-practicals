@@ -34,23 +34,27 @@ public class CW2 {
         System.out.print("Enter the file name to sort: ");
         String storeCardsFileName = scanner.nextLine().trim();
 
+        for (String card : bubbleSort(storeCardsFileName)) {
+            System.out.println(card);}
 
+        for (String card : mergeSort(storeCardsFileName)) {
+            System.out.println(card);}
         
-        try{ArrayList<String> sortedCards = bubbleSort(storeCards(storeCardsFileName));
-                for (String card : sortedCards) {
-                    System.out.println(card);
-                }
-            } catch (IOException e) {
-                System.out.println("Could not read file: " + storeCardsFileName);
-            }
+       // try{ArrayList<String> sortedCards = bubbleSort(storeCards(storeCardsFileName));
+               // for (String card : sortedCards) {
+                   // System.out.println(card);
+               // }
+           // } catch (IOException e) {
+               // System.out.println("Could not read file: " + storeCardsFileName);
+           // }
 
-        try{ArrayList<String> sortedCards = mergeSort(storeCards(storeCardsFileName));
-            for (String card : sortedCards) {
-                System.out.println(card);
-            }
-        } catch (IOException e) {
-            System.out.println("Could not read file: " + storeCardsFileName);
-        }
+        //try{ArrayList<String> sortedCards = mergeSort(storeCards(storeCardsFileName));
+           // for (String card : sortedCards) {
+                //System.out.println(card);
+           // }
+        //} catch (IOException e) {
+            //System.out.println("Could not read file: " + storeCardsFileName);
+       // }
         
     
         try {
@@ -268,6 +272,25 @@ public class CW2 {
         }
         return cardsList;
     }  
+    public static ArrayList<String> bubbleSort(String fileName)  {
+        try {
+            ArrayList<String> cardsList = storeCards(fileName);
+            return bubbleSort(cardsList);
+        } catch (IOException e) {
+            System.out.println("Could not read file: " + fileName);
+            return new ArrayList<>();
+        }
+    }
+
+    public static ArrayList<String> mergeSort(String fileName) {
+        try {
+            ArrayList<String> cardsList = storeCards(fileName);
+            return mergeSort(cardsList);
+        } catch (IOException e) {
+            System.out.println("Could not read file: " + fileName);
+            return new ArrayList<>();
+        }
+    }
     
     static void sortComparison(String[] fileName) throws IOException{
         PrintWriter writer = new PrintWriter(new FileWriter("sortComparison.csv"));
