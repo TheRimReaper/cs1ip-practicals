@@ -34,8 +34,6 @@ public class CW2 {
         System.out.print("Enter the file name to sort: ");
         String storeCardsFileName = scanner.nextLine().trim();
 
-        System.out.println("What type of sort would you liek to use for the cards? 'M'erge sort or 'B'ubble sort?");
-        String sortType = scanner.nextLine().trim().toUpperCase();
 
         try {
             List<String> storedCards = storeCards(storeCardsFileName);
@@ -48,18 +46,8 @@ public class CW2 {
 
         }
 
-        if (sortType.equals("M")){
-             try{ArrayList<String> sortedCards = mergeSort(storeCards(storeCardsFileName));
-            System.out.println("Sorted Cards:");
-            for (String card : sortedCards) {
-                System.out.println(card);
-            }
-        } catch (IOException e) {
-            System.out.println("Could not read file: " + storeCardsFileName);
-        }
-        }
-       if (sortType.equals("B")){
-            try{ArrayList<String> sortedCards = bubbleSort(storeCards(storeCardsFileName));
+        
+        try{ArrayList<String> sortedCards = bubbleSort(storeCards(storeCardsFileName));
                 System.out.println("Sorted Cards:");
                 for (String card : sortedCards) {
                     System.out.println(card);
@@ -67,8 +55,17 @@ public class CW2 {
             } catch (IOException e) {
                 System.out.println("Could not read file: " + storeCardsFileName);
             }
-        }
 
+        try{ArrayList<String> sortedCards = mergeSort(storeCards(storeCardsFileName));
+            System.out.println("Sorted Cards:");
+            for (String card : sortedCards) {
+                System.out.println(card);
+            }
+        } catch (IOException e) {
+            System.out.println("Could not read file: " + storeCardsFileName);
+        }
+        
+    
         try {
             sortComparison(new String[]{"unsorted10.txt", "unsorted1000.txt", "unsorted10000.txt"});
         } catch (IOException e) {
