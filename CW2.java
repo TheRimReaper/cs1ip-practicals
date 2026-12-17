@@ -37,7 +37,6 @@ public class CW2 {
 
         
         try{ArrayList<String> sortedCards = bubbleSort(storeCards(storeCardsFileName));
-                System.out.println("Sorted Cards:");
                 for (String card : sortedCards) {
                     System.out.println(card);
                 }
@@ -46,7 +45,6 @@ public class CW2 {
             }
 
         try{ArrayList<String> sortedCards = mergeSort(storeCards(storeCardsFileName));
-            System.out.println("Sorted Cards:");
             for (String card : sortedCards) {
                 System.out.println(card);
             }
